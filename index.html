@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Daftar Isi Modul Pembelajaran AutoCAD</title>
     <style>
         :root {
@@ -27,7 +27,24 @@
             padding: 0;
             display: flex;
             height: 100vh;
+            height: 100dvh;
             overflow: hidden;
+        }
+
+        /* Overlay gelap di belakang sidebar khusus layar HP */
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 23, 42, 0.45);
+            z-index: 15;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .sidebar-backdrop.active {
+            display: block;
+            opacity: 1;
         }
 
         /* Sidebar Kiri */
@@ -37,9 +54,9 @@
             border-right: 1px solid var(--border-color);
             display: flex;
             flex-direction: column;
-            height: 100vh;
+            height: 100%;
             box-shadow: 2px 0 5px rgba(0,0,0,0.02);
-            z-index: 10;
+            z-index: 20;
             transition: transform 0.3s ease, margin-left 0.3s ease;
             flex-shrink: 0;
         }
@@ -49,9 +66,13 @@
         }
 
         .sidebar-header {
-            padding: 20px;
+            padding: 18px 20px;
             border-bottom: 1px solid var(--border-color);
             background-color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
         }
 
         .sidebar-header h1 {
@@ -66,10 +87,31 @@
             margin: 0;
         }
 
+        .btn-close-sidebar {
+            display: none;
+            background-color: #f1f5f9;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .btn-close-sidebar:hover {
+            background-color: #e2e8f0;
+            color: var(--primary-color);
+        }
+
         .sidebar-content {
             flex: 1;
             overflow-y: auto;
             padding: 15px;
+            -webkit-overflow-scrolling: touch;
         }
 
         .category-card {
@@ -111,6 +153,7 @@
             text-decoration: none;
             color: var(--text-main);
             transition: background-color 0.2s, color 0.2s;
+            gap: 8px;
         }
 
         .file-link:hover, .file-link.active {
@@ -123,11 +166,13 @@
             align-items: center;
             gap: 8px;
             font-size: 13px;
+            word-break: break-word;
         }
 
         .file-icon {
             color: #ef4444;
             font-size: 12px;
+            flex-shrink: 0;
         }
 
         .action-badge {
@@ -137,9 +182,11 @@
             padding: 2px 6px;
             border-radius: 4px;
             transition: background-color 0.2s, color 0.2s;
+            flex-shrink: 0;
         }
 
-        .file-link:hover .action-badge {
+        .file-link:hover .action-badge,
+        .file-link.active .action-badge {
             background-color: var(--primary-color);
             color: white;
         }
@@ -156,7 +203,8 @@
         /* Area Tampilan Kanan */
         .main-viewer {
             flex: 1;
-            height: 100vh;
+            width: 100%;
+            height: 100%;
             background-color: #cbd5e1;
             display: flex;
             flex-direction: column;
@@ -172,22 +220,23 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 15px;
-            z-index: 5;
+            padding: 0 12px;
+            z-index: 10;
             box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            flex-shrink: 0;
         }
 
         .toolbar-group {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .btn-tool {
             background-color: #f1f5f9;
             border: 1px solid var(--border-color);
             color: var(--text-main);
-            padding: 6px 12px;
+            padding: 6px 10px;
             border-radius: 4px;
             cursor: pointer;
             font-size: 13px;
@@ -208,7 +257,7 @@
             font-size: 12px;
             font-weight: 600;
             color: var(--text-muted);
-            min-width: 45px;
+            min-width: 42px;
             text-align: center;
         }
 
@@ -216,11 +265,11 @@
         .viewport-container {
             flex: 1;
             width: 100%;
-            height: calc(100vh - 48px);
+            height: calc(100% - 48px);
             overflow: hidden;
             position: relative;
             cursor: grab;
-            touch-action: none; /* Penting untuk interaksi sentuh custom (pinch zoom) */
+            touch-action: none;
         }
 
         .viewport-container:active {
@@ -255,27 +304,42 @@
             z-index: 2;
         }
 
+        /* Penyesuaian Responsif untuk Layar HP & Tablet */
         @media (max-width: 768px) {
             aside {
-                position: absolute;
+                position: fixed;
                 top: 0;
                 left: 0;
+                width: 85%;
+                max-width: 340px;
                 height: 100%;
+                box-shadow: 4px 0 15px rgba(0, 0, 0, 0.15);
             }
+
             aside.collapsed {
                 transform: translateX(-100%);
                 margin-left: 0;
+            }
+
+            .btn-close-sidebar {
+                display: flex;
             }
         }
     </style>
 </head>
 <body>
 
+    <!-- Latar gelap saat menu terbuka di HP -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
     <!-- Sidebar Menu di Kiri -->
     <aside id="sidebar">
         <div class="sidebar-header">
-            <h1>Modul AutoCAD</h1>
-            <p>Pilih modul di bawah untuk melihat isi dokumen di sebelah kanan.</p>
+            <div>
+                <h1>Modul AutoCAD</h1>
+                <p>Pilih modul di bawah untuk melihat isi dokumen.</p>
+            </div>
+            <button class="btn-close-sidebar" id="btn-close-sidebar" title="Tutup Menu">✕</button>
         </div>
 
         <div class="sidebar-content">
@@ -368,11 +432,11 @@
             <div class="category-card">
                 <div class="category-header">📁 Latihan</div>
                 <ul class="file-list">
-                    <li><a href="latihasn/Latihan Gambar 1.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Latihan Gambar 1.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="latihasn/Latihan Gambar 2.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Latihan Gambar 2.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="latihasn/Latihan Gambar 3.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Latihan Gambar 3.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="latihasn/Latihan Gambar 4.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Latihan Gambar 4.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="latihasn/Latihan Gambar 5.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Latihan Gambar 5.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="latihan/Latihan Gambar 1.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Latihan Gambar 1.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="latihan/Latihan Gambar 2.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Latihan Gambar 2.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="latihan/Latihan Gambar 3.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Latihan Gambar 3.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="latihan/Latihan Gambar 4.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Latihan Gambar 4.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="latihan/Latihan Gambar 5.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Latihan Gambar 5.webp</span><span class="action-badge">Buka</span></a></li>
                 </ul>
             </div>
         </div>
@@ -406,6 +470,7 @@
                     <!DOCTYPE html>
                     <html>
                     <head>
+                        <meta name='viewport' content='width=device-width, initial-scale=1.0'>
                         <style>
                             body {
                                 font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -419,15 +484,17 @@
                                 text-align: center;
                             }
                             .box {
-                                padding: 30px;
+                                padding: 24px;
+                                max-width: 420px;
                             }
-                            h2 { color: #1e293b; margin-top: 0; }
+                            h2 { color: #1e293b; margin-top: 0; font-size: 20px; }
+                            p { font-size: 14px; line-height: 1.5; }
                         </style>
                     </head>
                     <body>
                         <div class='box'>
                             <h2>Selamat Datang di Modul AutoCAD</h2>
-                            <p>Silakan pilih salah satu file gambar di daftar sebelah kiri untuk membacanya di sini.</p>
+                            <p>Silakan pilih salah satu file gambar pada tombol <b>☰ Menu</b> untuk membacanya di sini.</p>
                         </div>
                     </body>
                     </html>
@@ -438,20 +505,65 @@
     </div>
 
     <script>
-        // --- 1. Sembunyikan & Tampilkan Sidebar ---
+        // --- 1. Sembunyikan & Tampilkan Sidebar (Responsif HP & PC) ---
         const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
         const btnToggleSidebar = document.getElementById('btn-toggle-sidebar');
+        const btnCloseSidebar = document.getElementById('btn-close-sidebar');
+
+        function isMobileView() {
+            return window.innerWidth <= 768;
+        }
+
+        function openSidebar() {
+            sidebar.classList.remove('collapsed');
+            if (isMobileView()) {
+                backdrop.classList.add('active');
+            }
+        }
+
+        function closeSidebar() {
+            sidebar.classList.add('collapsed');
+            backdrop.classList.remove('active');
+        }
 
         btnToggleSidebar.addEventListener('click', () => {
-            sidebar.classList.toggle('collapsed');
+            if (sidebar.classList.contains('collapsed')) {
+                openSidebar();
+            } else {
+                closeSidebar();
+            }
         });
 
-        // --- Highlight File Aktif ---
+        btnCloseSidebar.addEventListener('click', closeSidebar);
+        backdrop.addEventListener('click', closeSidebar);
+
+        // Sinkronkan status backdrop jika ukuran layar diubah
+        window.addEventListener('resize', () => {
+            if (!isMobileView()) {
+                backdrop.classList.remove('active');
+            } else if (!sidebar.classList.contains('collapsed')) {
+                backdrop.classList.add('active');
+            }
+        });
+
+        // --- Highlight File Aktif & Tutup Otomatis di HP ---
         const fileLinks = document.querySelectorAll('.file-link');
         fileLinks.forEach(link => {
             link.addEventListener('click', function() {
                 fileLinks.forEach(l => l.classList.remove('active'));
                 this.classList.add('active');
+
+                // Reset zoom setiap membuka halaman baru agar gambar pas di layar
+                scale = 1;
+                posX = 0;
+                posY = 0;
+                updateTransform();
+
+                // Tutup menu otomatis di layar HP agar gambar langsung terlihat penuh
+                if (isMobileView()) {
+                    closeSidebar();
+                }
             });
         });
 
@@ -470,12 +582,10 @@
         let initialPinchDistance = null;
 
         function updateTransform() {
-            // Batas minimal dan maksimal zoom
             scale = Math.min(Math.max(0.5, scale), 4);
             wrapper.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
             zoomPercentDisplay.textContent = `${Math.round(scale * 100)}%`;
 
-            // Aktifkan overlay saat di-zoom agar event drag/pinch lebih responsif di atas iframe
             if (scale > 1) {
                 touchOverlay.style.display = 'block';
             } else {
@@ -494,7 +604,6 @@
             updateTransform();
         }
 
-        // Tombol Zoom Toolbar
         document.getElementById('btn-zoom-in').addEventListener('click', () => {
             const rect = viewport.getBoundingClientRect();
             zoom(0.2, rect.width / 2, rect.height / 2);
@@ -512,7 +621,7 @@
             updateTransform();
         });
 
-        // --- Zoom dengan Scroll Mouse (Ctrl + Wheel / Wheel di Viewport) ---
+        // --- Zoom dengan Scroll Mouse (Desktop) ---
         viewport.addEventListener('wheel', (e) => {
             if (e.ctrlKey || scale > 1) {
                 e.preventDefault();
@@ -526,7 +635,7 @@
 
         // --- Fitur Drag / Pan dengan Mouse (Desktop) ---
         viewport.addEventListener('mousedown', (e) => {
-            if (scale > 1 || e.button === 1) { // Klik tengah mouse atau saat di-zoom
+            if (scale > 1 || e.button === 1) {
                 isDragging = true;
                 startX = e.clientX - posX;
                 startY = e.clientY - posY;
@@ -547,7 +656,7 @@
             viewport.style.cursor = scale > 1 ? 'grab' : 'default';
         });
 
-        // --- Fitur Pinch-to-Zoom & Touch Drag (Android / Tablet Layar Sentuh) ---
+        // --- Fitur Pinch-to-Zoom & Touch Drag (HP / Layar Sentuh) ---
         function getDistance(touches) {
             const dx = touches[0].clientX - touches[1].clientX;
             const dy = touches[0].clientY - touches[1].clientY;
