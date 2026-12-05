@@ -261,7 +261,7 @@
             text-align: center;
         }
 
-        /* Container Viewport & Frame */
+        /* Container Viewport & Gambar */
         .viewport-container {
             flex: 1;
             width: 100%;
@@ -270,6 +270,10 @@
             position: relative;
             cursor: grab;
             touch-action: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e2e8f0;
         }
 
         .viewport-container:active {
@@ -283,25 +287,47 @@
             position: absolute;
             top: 0;
             left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
         }
 
-        .viewer-frame {
-            width: 100%;
-            height: 100%;
-            border: none;
+        /* Gambar otomatis menyesuaikan layar secara utuh tanpa terpotong */
+        .viewer-image {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
             background-color: #ffffff;
-            pointer-events: auto;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+            border-radius: 4px;
+            display: none;
+            user-select: none;
+            -webkit-user-drag: none;
         }
 
-        /* Mask transparan untuk menangkap gestur mouse & sentuh saat zooming/panning */
-        .touch-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: none;
-            z-index: 2;
+        .welcome-box {
+            background-color: #ffffff;
+            padding: 28px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            max-width: 420px;
+            color: #64748b;
+        }
+
+        .welcome-box h2 {
+            color: #1e293b;
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .welcome-box p {
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 0;
         }
 
         /* Penyesuaian Responsif untuk Layar HP & Tablet */
@@ -323,6 +349,10 @@
 
             .btn-close-sidebar {
                 display: flex;
+            }
+
+            .zoom-wrapper {
+                padding: 6px;
             }
         }
     </style>
@@ -348,19 +378,19 @@
                 <div class="category-header">📁 Menu Utama</div>
                 <ul class="file-list">
                     <li>
-                        <a href="0.sampul buku.webp" target="viewer-frame" class="file-link">
+                        <a href="0.sampul buku.webp" class="file-link">
                             <span class="file-name"><span class="file-icon">📄</span>0.sampul buku.webp</span>
                             <span class="action-badge">Buka</span>
                         </a>
                     </li>
                     <li>
-                        <a href="2.menu Draw.webp" target="viewer-frame" class="file-link">
+                        <a href="2.menu Draw.webp" class="file-link">
                             <span class="file-name"><span class="file-icon">📄</span>2.menu Draw.webp</span>
                             <span class="action-badge">Buka</span>
                         </a>
                     </li>
                     <li>
-                        <a href="1.Workspace.webp" target="viewer-frame" class="file-link">
+                        <a href="1.Workspace.webp" class="file-link">
                             <span class="file-name"><span class="file-icon">📄</span> 1.Workspace.webp</span>
                             <span class="action-badge">Buka</span>
                         </a>
@@ -372,21 +402,21 @@
             <div class="category-card">
                 <div class="category-header">📁 Draw</div>
                 <ul class="file-list">
-                    <li><a href="Draw/Arc.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Arc.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Draw/Circle.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Circle.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Draw/Construction line.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Construction line.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Draw/Divide & measure.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Divide & measure.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Draw/Donut & Rectanguler.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Donut & Rectanguler.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Draw/Ellipse.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Ellipse.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Draw/Hatch.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Hatch.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Draw/line.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> line.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Draw/Move dan Copy.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Move dan Copy.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Draw/polyline dan helix.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> polyline dan helix.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Draw/polyline.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> polyline.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Draw/Rectangle.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Rectangle.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Draw/Region & Wipeout.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Region & Wipeout.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Draw/Spline Fit vs Spline CV.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Spline Fit vs Spline CV.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Draw/Text, Multiline & Single.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Text, Multiline & Single.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Draw/Arc.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Arc.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Draw/Circle.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Circle.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Draw/Construction line.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Construction line.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Draw/Divide & measure.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Divide & measure.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Draw/Donut & Rectanguler.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Donut & Rectanguler.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Draw/Ellipse.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Ellipse.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Draw/Hatch.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Hatch.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Draw/line.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> line.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Draw/Move dan Copy.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Move dan Copy.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Draw/polyline dan helix.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> polyline dan helix.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Draw/polyline.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> polyline.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Draw/Rectangle.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Rectangle.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Draw/Region & Wipeout.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Region & Wipeout.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Draw/Spline Fit vs Spline CV.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Spline Fit vs Spline CV.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Draw/Text, Multiline & Single.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Text, Multiline & Single.webp</span><span class="action-badge">Buka</span></a></li>
                 </ul>
             </div>
 
@@ -394,18 +424,18 @@
             <div class="category-card">
                 <div class="category-header">📁 Modifikasi</div>
                 <ul class="file-list">
-                    <li><a href="Modifikasi/Alig, Joint & Reverse.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Alig, Joint & Reverse.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Modifikasi/Array .webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Array .webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Modifikasi/Break dan Break Point.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Break dan Break Point.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Modifikasi/DrawOrder.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> DrawOrder.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Modifikasi/Fillet, Chamfer & Blend Curve Guide.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Fillet, Chamfer & Blend Curve Guide.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Modifikasi/Modifikasi Text.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Modifikasi Text.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Modifikasi/Move dan Copy.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Move dan Copy.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Modifikasi/Offset, Break, Break at point.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Offset, Break, Break at point.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Modifikasi/Pedit.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Pedit.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Modifikasi/Rotate, Explode,Erase.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Rotate, Explode,Erase.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Modifikasi/Stretch & Scale.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Stretch & Scale.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Modifikasi/Trim & Extend.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Trim & Extend.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Modifikasi/Alig, Joint & Reverse.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Alig, Joint & Reverse.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Modifikasi/Array .webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Array .webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Modifikasi/Break dan Break Point.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Break dan Break Point.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Modifikasi/DrawOrder.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> DrawOrder.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Modifikasi/Fillet, Chamfer & Blend Curve Guide.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Fillet, Chamfer & Blend Curve Guide.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Modifikasi/Modifikasi Text.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Modifikasi Text.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Modifikasi/Move dan Copy.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Move dan Copy.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Modifikasi/Offset, Break, Break at point.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Offset, Break, Break at point.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Modifikasi/Pedit.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Pedit.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Modifikasi/Rotate, Explode,Erase.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Rotate, Explode,Erase.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Modifikasi/Stretch & Scale.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Stretch & Scale.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Modifikasi/Trim & Extend.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Trim & Extend.webp</span><span class="action-badge">Buka</span></a></li>
                 </ul>
             </div>
 
@@ -413,18 +443,18 @@
             <div class="category-card">
                 <div class="category-header">📁 Annotation</div>
                 <ul class="file-list">
-                    <li><a href="Annotation/Block .webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Block .webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Annotation/Constraint.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Constraint.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Annotation/Dimension Style .webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Dimension Style .webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Annotation/Dimensioning.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Dimensioning.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Annotation/Layers.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Layers.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Annotation/Leader .webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Leader .webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Annotation/Options.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Options.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Annotation/Osnap.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Osnap.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Annotation/plot.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> plot.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Annotation/Properties.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Properties.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Annotation/Table Style .webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Table Style .webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="Annotation/Text.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Text.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Annotation/Block .webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Block .webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Annotation/Constraint.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Constraint.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Annotation/Dimension Style .webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Dimension Style .webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Annotation/Dimensioning.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Dimensioning.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Annotation/Layers.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Layers.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Annotation/Leader .webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Leader .webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Annotation/Options.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Options.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Annotation/Osnap.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Osnap.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Annotation/plot.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> plot.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Annotation/Properties.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Properties.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Annotation/Table Style .webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Table Style .webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="Annotation/Text.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Text.webp</span><span class="action-badge">Buka</span></a></li>
                 </ul>
             </div>
 
@@ -432,11 +462,11 @@
             <div class="category-card">
                 <div class="category-header">📁 Latihan</div>
                 <ul class="file-list">
-                    <li><a href="latihan/Latihan Gambar 1.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Latihan Gambar 1.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="latihan/Latihan Gambar 2.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Latihan Gambar 2.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="latihan/Latihan Gambar 3.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Latihan Gambar 3.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="latihan/Latihan Gambar 4.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Latihan Gambar 4.webp</span><span class="action-badge">Buka</span></a></li>
-                    <li><a href="latihan/Latihan Gambar 5.webp" target="viewer-frame" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Latihan Gambar 5.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="latihan/Latihan Gambar 1.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Latihan Gambar 1.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="latihan/Latihan Gambar 2.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Latihan Gambar 2.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="latihan/Latihan Gambar 3.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Latihan Gambar 3.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="latihan/Latihan Gambar 4.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Latihan Gambar 4.webp</span><span class="action-badge">Buka</span></a></li>
+                    <li><a href="latihan/Latihan Gambar 5.webp" class="file-link"><span class="file-name"><span class="file-icon">📄</span> Latihan Gambar 5.webp</span><span class="action-badge">Buka</span></a></li>
                 </ul>
             </div>
         </div>
@@ -466,41 +496,12 @@
         <!-- Viewport Utama dengan Kemampuan Zoom & Pan Drag -->
         <div class="viewport-container" id="viewport">
             <div class="zoom-wrapper" id="zoom-wrapper">
-                <iframe name="viewer-frame" id="viewer-frame" class="viewer-frame" srcdoc="
-                    <!DOCTYPE html>
-                    <html>
-                    <head>
-                        <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-                        <style>
-                            body {
-                                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-                                background-color: #f8fafc;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                                height: 100vh;
-                                margin: 0;
-                                color: #64748b;
-                                text-align: center;
-                            }
-                            .box {
-                                padding: 24px;
-                                max-width: 420px;
-                            }
-                            h2 { color: #1e293b; margin-top: 0; font-size: 20px; }
-                            p { font-size: 14px; line-height: 1.5; }
-                        </style>
-                    </head>
-                    <body>
-                        <div class='box'>
-                            <h2>Selamat Datang di Modul AutoCAD</h2>
-                            <p>Silakan pilih salah satu file gambar pada tombol <b>☰ Menu</b> untuk membacanya di sini.</p>
-                        </div>
-                    </body>
-                    </html>
-                "></iframe>
+                <div class="welcome-box" id="welcome-box">
+                    <h2>Selamat Datang di Modul AutoCAD</h2>
+                    <p>Silakan pilih salah satu file gambar pada tombol <b>☰ Menu</b> untuk membacanya di sini.</p>
+                </div>
+                <img id="viewer-image" class="viewer-image" alt="Halaman Modul AutoCAD">
             </div>
-            <div class="touch-overlay" id="touch-overlay"></div>
         </div>
     </div>
 
@@ -538,7 +539,6 @@
         btnCloseSidebar.addEventListener('click', closeSidebar);
         backdrop.addEventListener('click', closeSidebar);
 
-        // Sinkronkan status backdrop jika ukuran layar diubah
         window.addEventListener('resize', () => {
             if (!isMobileView()) {
                 backdrop.classList.remove('active');
@@ -547,31 +547,38 @@
             }
         });
 
-        // --- Highlight File Aktif & Tutup Otomatis di HP ---
+        // --- Muat Gambar ke <img> Responsif & Tutup Menu Otomatis di HP ---
         const fileLinks = document.querySelectorAll('.file-link');
+        const viewerImage = document.getElementById('viewer-image');
+        const welcomeBox = document.getElementById('welcome-box');
+
         fileLinks.forEach(link => {
-            link.addEventListener('click', function() {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
                 fileLinks.forEach(l => l.classList.remove('active'));
                 this.classList.add('active');
 
-                // Reset zoom setiap membuka halaman baru agar gambar pas di layar
+                const imgSrc = this.getAttribute('href');
+                welcomeBox.style.display = 'none';
+                viewerImage.style.display = 'block';
+                viewerImage.src = imgSrc;
+
+                // Reset zoom ke 100% (Fit Layar) setiap membuka halaman baru
                 scale = 1;
                 posX = 0;
                 posY = 0;
                 updateTransform();
 
-                // Tutup menu otomatis di layar HP agar gambar langsung terlihat penuh
                 if (isMobileView()) {
                     closeSidebar();
                 }
             });
         });
 
-        // --- 2. Kontrol Zoom & Pan (Geser Layar / Scroll Tangan / Mouse Drag) ---
+        // --- 2. Kontrol Zoom & Pan (Geser Layar / Cubit / Mouse Drag) ---
         const viewport = document.getElementById('viewport');
         const wrapper = document.getElementById('zoom-wrapper');
         const zoomPercentDisplay = document.getElementById('zoom-percent');
-        const touchOverlay = document.getElementById('touch-overlay');
 
         let scale = 1;
         let posX = 0;
@@ -582,19 +589,14 @@
         let initialPinchDistance = null;
 
         function updateTransform() {
-            scale = Math.min(Math.max(0.5, scale), 4);
+            scale = Math.min(Math.max(0.5, scale), 5);
             wrapper.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
             zoomPercentDisplay.textContent = `${Math.round(scale * 100)}%`;
-
-            if (scale > 1) {
-                touchOverlay.style.display = 'block';
-            } else {
-                touchOverlay.style.display = 'none';
-            }
+            viewport.style.cursor = scale > 1 ? 'grab' : 'default';
         }
 
         function zoom(deltaScale, zoomOriginX, zoomOriginY) {
-            const newScale = Math.min(Math.max(0.5, scale + deltaScale), 4);
+            const newScale = Math.min(Math.max(0.5, scale + deltaScale), 5);
             const ratio = newScale / scale;
 
             posX = zoomOriginX - ratio * (zoomOriginX - posX);
@@ -606,12 +608,12 @@
 
         document.getElementById('btn-zoom-in').addEventListener('click', () => {
             const rect = viewport.getBoundingClientRect();
-            zoom(0.2, rect.width / 2, rect.height / 2);
+            zoom(0.25, rect.width / 2, rect.height / 2);
         });
 
         document.getElementById('btn-zoom-out').addEventListener('click', () => {
             const rect = viewport.getBoundingClientRect();
-            zoom(-0.2, rect.width / 2, rect.height / 2);
+            zoom(-0.25, rect.width / 2, rect.height / 2);
         });
 
         document.getElementById('btn-zoom-reset').addEventListener('click', () => {
@@ -621,19 +623,17 @@
             updateTransform();
         });
 
-        // --- Zoom dengan Scroll Mouse (Desktop) ---
+        // Zoom dengan Scroll Mouse (Desktop)
         viewport.addEventListener('wheel', (e) => {
-            if (e.ctrlKey || scale > 1) {
-                e.preventDefault();
-                const rect = viewport.getBoundingClientRect();
-                const mouseX = e.clientX - rect.left;
-                const mouseY = e.clientY - rect.top;
-                const delta = e.deltaY < 0 ? 0.15 : -0.15;
-                zoom(delta, mouseX, mouseY);
-            }
+            e.preventDefault();
+            const rect = viewport.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+            const delta = e.deltaY < 0 ? 0.15 : -0.15;
+            zoom(delta, mouseX, mouseY);
         }, { passive: false });
 
-        // --- Fitur Drag / Pan dengan Mouse (Desktop) ---
+        // Drag / Pan dengan Mouse (Desktop)
         viewport.addEventListener('mousedown', (e) => {
             if (scale > 1 || e.button === 1) {
                 isDragging = true;
@@ -656,7 +656,7 @@
             viewport.style.cursor = scale > 1 ? 'grab' : 'default';
         });
 
-        // --- Fitur Pinch-to-Zoom & Touch Drag (HP / Layar Sentuh) ---
+        // Pinch-to-Zoom & Touch Drag (HP / Layar Sentuh)
         function getDistance(touches) {
             const dx = touches[0].clientX - touches[1].clientX;
             const dy = touches[0].clientY - touches[1].clientY;
